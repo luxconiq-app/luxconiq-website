@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support & FAQ — LuxConiq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#F8FFFE;color:#1C2B35;line-height:1.7}
+nav{background:#0A1410;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo svg{width:30px;height:30px}
+.nav-logo span{font-size:17px;font-weight:700;color:#fff}
+.nav-logo em{font-style:normal;color:#2DD4BF}
+.nav-back{color:rgba(255,255,255,0.6);text-decoration:none;font-size:14px;font-weight:500}
+.nav-back:hover{color:#fff}
+.hero-band{background:linear-gradient(135deg,#00695C,#00897B);padding:60px 24px;text-align:center}
+.hero-band h1{font-family:'DM Serif Display',serif;font-size:38px;color:#fff;margin-bottom:10px}
+.hero-band p{font-size:16px;color:rgba(255,255,255,0.7);margin-bottom:28px}
+.contact-btn{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:11px 24px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;transition:background 0.2s}
+.contact-btn:hover{background:rgba(255,255,255,0.25)}
+.container{max-width:800px;margin:0 auto;padding:56px 24px 80px}
+.section-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#00897B;margin-bottom:20px;margin-top:48px}
+/* FAQ Accordion */
+.faq-item{border:1px solid rgba(0,137,123,0.15);border-radius:12px;margin-bottom:10px;overflow:hidden;background:#fff}
+.faq-q{width:100%;background:none;border:none;padding:18px 22px;text-align:left;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;color:#1C2B35;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:background 0.15s}
+.faq-q:hover{background:#F0FDFB}
+.faq-q .icon{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#E0F2F1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#00695C;transition:transform 0.2s}
+.faq-item.open .faq-q .icon{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 22px 18px;font-size:14px;color:#4A5568;line-height:1.7}
+.faq-item.open .faq-a{display:block}
+.faq-a ul{margin:8px 0 0 18px}
+.faq-a li{margin-bottom:5px}
+/* Contact card */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.contact-card{background:#fff;border:1px solid rgba(0,137,123,0.15);border-radius:14px;padding:24px;text-align:center}
+.contact-card .icon{font-size:28px;margin-bottom:10px}
+.contact-card h3{font-size:15px;font-weight:700;color:#1C2B35;margin-bottom:6px}
+.contact-card p{font-size:13px;color:#5A7367;line-height:1.5;margin-bottom:14px}
+.contact-card a{display:inline-block;background:#00897B;color:#fff;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;transition:background 0.2s}
+.contact-card a:hover{background:#00695C}
+/* Status */
+.status-bar{background:#fff;border:1px solid rgba(0,137,123,0.15);border-radius:12px;padding:18px 22px;display:flex;align-items:center;gap:14px;margin-top:8px}
+.status-dot{width:10px;height:10px;border-radius:50%;background:#4ADE80;flex-shrink:0;box-shadow:0 0 0 3px rgba(74,222,128,0.2)}
+.status-text strong{font-size:15px;color:#1C2B35}
+.status-text p{font-size:13px;color:#5A7367;margin:0}
+footer{text-align:center;padding:24px;font-size:13px;color:#999;border-top:1px solid #eee;margin-top:40px}
+footer a{color:#00695C}
+@media(max-width:600px){.contact-grid{grid-template-columns:1fr}.nav-back span{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">
+    <svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="7" fill="#00897B"/><path d="M4,16 Q16,7 28,16 Q16,25 4,16Z" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="2" fill="white"/></svg>
+    <span>Lux<em>Coniq</em></span>
+  </a>
+  <a href="/" class="nav-back">← Back to home</a>
+</nav>
+
+<div class="hero-band">
+  <h1>Support & FAQ</h1>
+  <p>Answers to common questions. Can't find what you need? Email us.</p>
+  <a href="mailto:luxconiq@gmail.com" class="contact-btn">✉️ luxconiq@gmail.com</a>
+</div>
+
+<div class="container">
+
+  <!-- App Status -->
+  <div class="section-label">App Status</div>
+  <div class="status-bar">
+    <div class="status-dot"></div>
+    <div class="status-text">
+      <strong>All systems operational</strong>
+      <p>Firebase, AQI API, and PDF generation are running normally.</p>
+    </div>
+  </div>
+
+  <!-- Getting Started -->
+  <div class="section-label">Getting Started</div>
+
+  <div class="faq-item open">
+    <button class="faq-q" onclick="toggle(this)">
+      What is LuxConiq and what does it do?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-a">
+      <p>LuxConiq measures six light environment parameters that drive myopia (short-sightedness) risk: ambient light levels, blue light hazard (BLHI), colour temperature (CCT), outdoor time, air quality (AQI), and screen flicker. These are combined into your <strong>VScore™</strong> — a real-time Myopia Risk Index from 0–100. Higher is safer.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggle(this)">
+      How do I get my first VScore?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-a">
+      <p>After signing in and completing your profile:</p>
+      <ul>
+        <li>Go to the <strong>Home</strong> tab — your ambient light VScore starts immediately (no action needed)</li>
+        <li>Tap the VScore ring → <strong>"Tap VScore to Measure"</strong> to run a full scan</li>
+        <li>Or go to the <strong>Test</strong> tab → tap <strong>"Run Full Scan"</strong> to measure all parameters in sequence</li>
+      </ul>
+      <p>A full VScore uses all 6 parameters. If some tests haven't been run yet, VScore shows a partial score with a prompt to complete the scan.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggle(this)">
+      What permissions does LuxConiq need and why?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-a">
+      <ul>
+        <li><strong>Camera</strong> — required for Blue Light, CCT, Flicker, and Vision tests. Camera frames are processed on-device and never stored.</li>
+        <li><strong>Location</strong> — used only to find the nearest AQI monitoring station (city-level, not precise GPS).</li>
+        <li><strong>Notifications</strong> — optional, for circadian reminders and daily VScore alerts.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- VScore & Measurements -->
+  <div class="section-label">VScore™ & Measurements</div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggle(this)">
+      What do the VScore bands mean?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-a">
+      <ul>
+        <li><strong>70–100 SAFE</strong> — your lighting environment supports eye health</li>
+        <li><strong>40–69 CAUTION</strong> — one or more parameters need attention</li>
+        <li><strong>0–39 DANGER</strong> — your environment poses significant myopia risk, immediate changes recommended</li>
+      </ul>
+      <p>Thresholds vary by room mode (Study, Office, Living, Baby, Sleep) and age group (child vs. adult).</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggle(this)">
+      Why is my Blue Light Hazard showing 0% or "Not measured"?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-a">
+      <p>Blue Light measurement requires a camera scan. Go to <strong>Test → Blue Light & CCT</strong> and tap <strong>Start Scan</strong>. Point the camera at your primary light source (ceiling light or lamp) and hold steady for 3 seconds. The result will save and appear in your VScore.</p>
+      <p>If the result still shows 0%, ensure the camera has a clear view of the light source and scan quality is above 40%.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggle(this)">
+      My Flicker result shows "NOT MEASURED" in the PDF. Is that a problem?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-a">
+      <p>No — this means the Flicker test hasn't been run yet for this session. The VScore engine automatically excludes Flicker from the calculation and renormalises the other weights so your score remains valid. Run the Flicker test under <strong>Test → Flicker Scan</strong> to get a complete measurement.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggle(this)">
+      Why does my outdoor time reset to 0 when I reopen the app?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-a">
+      <p>This was a known bug (Bug J) fixed in v1.0.0. The app now reads today's outdoor history from Firestore on every launch, so your outdoor minutes persist across sessions. Update to the latest version if you're seeing this.</p>
+    </div>
+  </div>
+
+  <!-- Family & Profiles -->
+  <div class="section-label">Family & Profiles</div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggle(this)">
+      How do I add a family member?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-a">
+      <p>Go to the <strong>Family</strong> tab → tap the <strong>"+"</strong> button next to existing members → fill in name, age, and room mode preference → tap Save. Pro Family plan supports up to 5 members. Pro Basic supports 1 additional member.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggle(this)">
+      Do children get different thresholds than adults?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-a">
+      <p>Yes. LuxConiq applies age-appropriate standards automatically based on the member's age group:</p>
+      <ul>
+        <li><strong>Outdoor time target:</strong> Children need 90 min/day; adults need 60 min/day</li>
+        <li><strong>Lux thresholds:</strong> Children's study environments require higher minimum lux</li>
+        <li><strong>Blue light limits:</strong> Stricter for children under 12</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Subscriptions -->
+  <div class="section-label">Subscriptions & Billing</div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggle(this)">
+      How do I cancel my subscription?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-a">
+      <p>Subscriptions are managed through Google Play:</p>
+      <ul>
+        <li>Open Google Play Store → tap your profile icon → <strong>Payments & subscriptions</strong> → <strong>Subscriptions</strong></li>
+        <li>Find LuxConiq → tap <strong>Cancel subscription</strong></li>
+      </ul>
+      <p>Cancel at least 24 hours before your renewal date to avoid being charged. You'll retain Pro access until the end of the billing period.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggle(this)">
+      Can I get a refund?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-a">
+      <p>Refunds are handled by Google Play per their refund policy. You can request a refund within 48 hours of purchase directly from Google Play. For refund requests after 48 hours, email us at <a href="mailto:luxconiq@gmail.com">luxconiq@gmail.com</a> and we'll assess on a case-by-case basis.</p>
+    </div>
+  </div>
+
+  <!-- Data & Privacy -->
+  <div class="section-label">Data & Privacy</div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggle(this)">
+      How do I delete all my data?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-a">
+      <p>Go to <strong>Settings → Account → Delete Account</strong>. This permanently deletes all your measurements, family profiles, PDF reports, and account data within 30 days. This action is irreversible.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggle(this)">
+      Does LuxConiq sell my health data?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-a">
+      <p>No. We do not sell, share, or monetise your personal or health data in any way. Your measurements stay in your Firebase account (Mumbai region). See our <a href="/privacy">Privacy Policy</a> for full details.</p>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="section-label">Contact Us</div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="icon">✉️</div>
+      <h3>Email Support</h3>
+      <p>For bugs, billing issues, or data requests. We respond within 2 business days.</p>
+      <a href="mailto:luxconiq@gmail.com">Send Email</a>
+    </div>
+    <div class="contact-card">
+      <div class="icon">🔒</div>
+      <h3>Privacy / DPDP Requests</h3>
+      <p>To access, correct, or delete your personal data under DPDP Act 2023.</p>
+      <a href="mailto:luxconiq@gmail.com?subject=DPDP Request">DPDP Request</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Voraky Retail LLP · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a>
+</footer>
+
+<script>
+function toggle(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>

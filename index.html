@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuxConiq — Eye & Light Health Monitor</title>
+<meta name="description" content="Protect your family's vision with AI-powered light analysis and myopia risk tracking. VScore™ — your real-time eye health number.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:    #00897B;
+  --teal-d:  #00695C;
+  --teal-dd: #004D40;
+  --teal-l:  #E0F2F1;
+  --teal-m:  #B2DFDB;
+  --mint:    #2DD4BF;
+  --amber:   #F59E0B;
+  --red:     #EF4444;
+  --bg:      #F8FFFE;
+  --dark:    #0A1410;
+  --dark2:   #0D1C17;
+  --white:   #FFFFFF;
+  --text:    #1C2B35;
+  --muted:   #5A7367;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10,20,16,0.92); backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 64px; border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo svg { width: 32px; height: 32px; }
+.nav-logo span { font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+.nav-logo span em { font-style: normal; color: var(--mint); }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: #fff; }
+.nav-cta { background: var(--teal); color: #fff; padding: 9px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; transition: background 0.2s; }
+.nav-cta:hover { background: var(--teal-d); color: #fff; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--dark) 0%, var(--dark2) 50%, #0B2318 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 100px 24px 80px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(0,137,123,0.18) 0%, transparent 70%);
+}
+.hero-grid {
+  max-width: 1100px; width: 100%; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  position: relative; z-index: 1;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(0,137,123,0.15); border: 1px solid rgba(0,137,123,0.3);
+  border-radius: 99px; padding: 5px 14px; margin-bottom: 24px;
+  font-size: 12px; font-weight: 700; color: var(--mint); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 5vw, 58px); line-height: 1.12;
+  color: #fff; margin-bottom: 20px;
+}
+.hero h1 em { font-style: italic; color: var(--mint); }
+.hero p {
+  font-size: 17px; color: rgba(255,255,255,0.6); line-height: 1.7;
+  margin-bottom: 36px; max-width: 460px;
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--teal); color: #fff; padding: 14px 28px;
+  border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none;
+  transition: all 0.2s; box-shadow: 0 4px 24px rgba(0,137,123,0.4);
+}
+.btn-primary:hover { background: var(--teal-d); transform: translateY(-1px); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.85); padding: 14px 28px;
+  border-radius: 10px; font-size: 15px; font-weight: 600; text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.14); }
+.hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.badge {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 99px; padding: 5px 14px; font-size: 12px; font-weight: 600;
+  color: rgba(255,255,255,0.7);
+}
+
+/* VScore Ring */
+.vscore-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px; padding: 40px; display: flex; flex-direction: column; align-items: center;
+  backdrop-filter: blur(10px);
+}
+.vscore-ring-wrap { position: relative; width: 180px; height: 180px; margin-bottom: 24px; }
+.vscore-ring-wrap svg { width: 100%; height: 100%; }
+.vscore-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); text-align: center; }
+.vscore-num { font-family: 'DM Mono', monospace; font-size: 48px; font-weight: 500; color: #fff; line-height: 1; }
+.vscore-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+.vscore-band { font-size: 13px; font-weight: 700; color: #4ADE80; margin-top: 6px; }
+.params-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.param-chip {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px; padding: 10px 14px;
+}
+.param-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-bottom: 2px; }
+.param-val { font-family: 'DM Mono', monospace; font-size: 15px; color: #fff; font-weight: 500; }
+.param-status { font-size: 10px; font-weight: 600; margin-top: 2px; }
+.safe { color: #4ADE80; } .caution { color: #FBBF24; } .danger { color: #F87171; }
+
+/* ── FEATURES ── */
+.section { padding: 100px 24px; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-tag { font-size: 12px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+.section-title { font-family: 'DM Serif Display', serif; font-size: clamp(28px, 4vw, 44px); color: var(--text); line-height: 1.2; margin-bottom: 16px; }
+.section-sub { font-size: 17px; color: var(--muted); line-height: 1.7; max-width: 560px; margin-bottom: 56px; }
+
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.feature-card {
+  background: #fff; border: 1px solid rgba(0,137,123,0.12);
+  border-radius: 16px; padding: 28px; transition: all 0.2s;
+  box-shadow: 0 2px 12px rgba(0,105,92,0.06);
+}
+.feature-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,105,92,0.12); }
+.feature-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--teal-l); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 16px; }
+.feature-card h3 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.feature-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+/* ── VSCORE EXPLAINER ── */
+.vscore-section { background: var(--dark); padding: 100px 24px; }
+.vscore-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.scale-bars { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+.scale-bar { display: flex; align-items: center; gap: 14px; }
+.scale-bar-fill { height: 8px; border-radius: 99px; flex-shrink: 0; }
+.scale-bar-label { font-size: 13px; color: rgba(255,255,255,0.6); }
+.scale-bar-range { font-family: 'DM Mono', monospace; font-size: 12px; color: rgba(255,255,255,0.35); margin-left: auto; }
+
+/* ── PRICING ── */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+.plan-card { background: #fff; border: 1px solid rgba(0,137,123,0.15); border-radius: 20px; padding: 32px; position: relative; }
+.plan-card.featured { background: var(--teal-dd); border-color: var(--teal); }
+.plan-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--mint); color: var(--dark); font-size: 11px; font-weight: 800; padding: 3px 14px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+.plan-name { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 8px; }
+.plan-card.featured .plan-name { color: var(--mint); }
+.plan-price { font-family: 'DM Serif Display', serif; font-size: 36px; color: var(--text); line-height: 1; margin-bottom: 4px; }
+.plan-card.featured .plan-price { color: #fff; }
+.plan-period { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+.plan-card.featured .plan-period { color: rgba(255,255,255,0.5); }
+.plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.plan-features li { font-size: 14px; color: var(--text); display: flex; gap: 8px; align-items: flex-start; }
+.plan-card.featured .plan-features li { color: rgba(255,255,255,0.8); }
+.plan-features li::before { content: '✓'; color: var(--teal); font-weight: 700; flex-shrink: 0; }
+.plan-card.featured .plan-features li::before { color: var(--mint); }
+
+/* ── DISCLAIMER ── */
+.disclaimer { background: #FFF8E1; border: 1px solid #FFE082; border-radius: 12px; padding: 20px 24px; margin-top: 60px; }
+.disclaimer p { font-size: 13px; color: #5D4037; line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.07); padding: 48px 40px 32px; }
+.footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; flex-wrap: wrap; }
+.footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; text-decoration: none; }
+.footer-brand span { font-size: 16px; font-weight: 700; color: #fff; }
+.footer-tagline { font-size: 13px; color: rgba(255,255,255,0.4); max-width: 240px; line-height: 1.5; }
+.footer-links h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); margin-bottom: 14px; }
+.footer-links a { display: block; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; margin-bottom: 8px; transition: color 0.2s; }
+.footer-links a:hover { color: var(--mint); }
+.footer-bottom { max-width: 1100px; margin: 32px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.07); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero-grid, .vscore-inner { grid-template-columns: 1fr; gap: 40px; }
+  .features-grid, .pricing-grid { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; }
+}
+
+/* Animations */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.hero-text > * { animation: fadeUp 0.6s ease both; }
+.hero-eyebrow { animation-delay: 0.1s; }
+.hero h1 { animation-delay: 0.2s; }
+.hero p { animation-delay: 0.3s; }
+.hero-btns { animation-delay: 0.4s; }
+.hero-badges { animation-delay: 0.5s; }
+.vscore-card { animation: fadeUp 0.6s 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="32" height="32" rx="7" fill="#00897B"/>
+      <path d="M4,16 Q16,7 28,16 Q16,25 4,16 Z" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="16" cy="16" r="4" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+      <circle cx="16" cy="16" r="2" fill="white"/>
+    </svg>
+    <span>Lux<em>Coniq</em></span>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#vscore">VScore™</a>
+    <a href="#pricing">Pricing</a>
+    <a href="/support">Support</a>
+    <a href="/privacy">Privacy</a>
+  </div>
+  <a href="https://play.google.com/store/apps/details?id=com.luxconiq.app" class="nav-cta" target="_blank">Download Free</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="5" fill="#2DD4BF"/></svg>
+        Eye &amp; Light Health Monitor
+      </div>
+      <h1>Your family's eyes deserve <em>better light.</em></h1>
+      <p>LuxConiq measures six invisible light parameters that drive myopia risk — and combines them into a single real-time VScore™. Know your environment. Protect your vision.</p>
+      <div class="hero-btns">
+        <a href="https://play.google.com/store/apps/details?id=com.luxconiq.app" class="btn-primary" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.96c.35.19.74.21 1.1.07l12.48-7.2-2.73-2.73-10.85 9.86zm15.64-9.02L5.94 7.5 3.18.04C2.82-.1 2.43-.08 2.08.1 1.43.47 1 1.15 1 2v20c0 .85.43 1.53 1.08 1.9.35.18.74.2 1.1.06l16.64-9.02zm1.18-2.56l-2.53-1.46L14.75 12l2.72 2.72 2.53-1.46c.72-.41.72-1.49 0-1.88zm-16.46-7L15.82 12 13.09 9.27 3.54.38z"/></svg>
+          Get on Google Play
+        </a>
+        <a href="#features" class="btn-secondary">See how it works →</a>
+      </div>
+      <div class="hero-badges">
+        <span class="badge">🆓 Free to download</span>
+        <span class="badge">👨‍👩‍👧 Family profiles</span>
+        <span class="badge">🔬 Research-validated</span>
+        <span class="badge">📄 PDF Reports</span>
+      </div>
+    </div>
+
+    <!-- VScore Card -->
+    <div class="vscore-card">
+      <div class="vscore-ring-wrap">
+        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="90" cy="90" r="75" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="14"/>
+          <circle cx="90" cy="90" r="75" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="14"
+            stroke-dasharray="471" stroke-dashoffset="127" stroke-linecap="round" transform="rotate(-90 90 90)"/>
+        </svg>
+        <div class="vscore-center">
+          <div class="vscore-num">73</div>
+          <div class="vscore-label">VScore™</div>
+          <div class="vscore-band">✅ SAFE</div>
+        </div>
+      </div>
+      <div class="params-grid">
+        <div class="param-chip">
+          <div class="param-label">Ambient Light</div>
+          <div class="param-val">320 lx</div>
+          <div class="param-status safe">✓ Good</div>
+        </div>
+        <div class="param-chip">
+          <div class="param-label">Blue Light</div>
+          <div class="param-val">12%</div>
+          <div class="param-status safe">✓ Low</div>
+        </div>
+        <div class="param-chip">
+          <div class="param-label">Colour Temp</div>
+          <div class="param-val">4200 K</div>
+          <div class="param-status safe">✓ Neutral</div>
+        </div>
+        <div class="param-chip">
+          <div class="param-label">Outdoor</div>
+          <div class="param-val">62 min</div>
+          <div class="param-status safe">✓ Target Met</div>
+        </div>
+        <div class="param-chip">
+          <div class="param-label">AQI</div>
+          <div class="param-val">48</div>
+          <div class="param-status safe">✓ Good</div>
+        </div>
+        <div class="param-chip">
+          <div class="param-label">Flicker</div>
+          <div class="param-val">0.06</div>
+          <div class="param-status safe">✓ Safe</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-inner">
+    <div class="section-tag">What We Measure</div>
+    <h2 class="section-title">Six parameters. One score. Your eyes, protected.</h2>
+    <p class="section-sub">Most people don't realise their lighting environment is silently driving myopia. LuxConiq makes the invisible visible.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">💡</div>
+        <h3>Ambient Light</h3>
+        <p>Low lux is the #1 modifiable myopia driver. LuxConiq reads your phone's light sensor in real time and tells you when your room isn't bright enough for safe study or work.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💙</div>
+        <h3>Blue Light Hazard (BLHI)</h3>
+        <p>Not all blue light is equal. LuxConiq uses your camera to calculate the Blue Light Hazard Index — the photobiological standard, not just screen filtering.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌡️</div>
+        <h3>Colour Temperature</h3>
+        <p>Cool white light after sunset suppresses melatonin and strains eyes. LuxConiq measures CCT and tells you exactly when to switch to warm light.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">☀️</div>
+        <h3>Outdoor Time</h3>
+        <p>Sunlight is the strongest known protection against myopia onset. LuxConiq tracks daily outdoor minutes against age-appropriate targets for every family member.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌿</div>
+        <h3>Air Quality (AQI)</h3>
+        <p>Poor air quality correlates with increased eye irritation and strain. LuxConiq pulls live AQI from the nearest monitoring station and factors it into your VScore.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Flicker Detection</h3>
+        <p>Invisible LED flicker causes fatigue and headaches without you knowing. LuxConiq uses your camera's high-speed capture to detect and analyse flicker in your bulbs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VSCORE EXPLAINER -->
+<section class="vscore-section" id="vscore">
+  <div class="vscore-inner">
+    <div>
+      <div class="section-tag" style="color:var(--mint)">VScore™ Explained</div>
+      <h2 class="section-title" style="color:#fff; font-family:'DM Serif Display',serif;">One number that tells you everything</h2>
+      <p style="color:rgba(255,255,255,0.6); font-size:17px; line-height:1.7; margin-bottom:28px;">VScore™ is a composite Myopia Risk Index (0–100). It weighs all six parameters against your room mode, age group, time of day, and family genetics — then updates in real time.</p>
+      <div class="scale-bars">
+        <div class="scale-bar">
+          <div class="scale-bar-fill" style="width:60px; background:#4ADE80;"></div>
+          <span class="scale-bar-label">SAFE — your environment supports eye health</span>
+          <span class="scale-bar-range">70–100</span>
+        </div>
+        <div class="scale-bar">
+          <div class="scale-bar-fill" style="width:45px; background:#FBBF24;"></div>
+          <span class="scale-bar-label">CAUTION — some parameters need attention</span>
+          <span class="scale-bar-range">40–69</span>
+        </div>
+        <div class="scale-bar">
+          <div class="scale-bar-fill" style="width:30px; background:#F87171;"></div>
+          <span class="scale-bar-label">DANGER — immediate changes recommended</span>
+          <span class="scale-bar-range">0–39</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:22px;">
+        <div style="font-size:12px; font-weight:700; color:var(--mint); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">Circadian Advisor</div>
+        <p style="font-size:14px; color:rgba(255,255,255,0.6); line-height:1.6;">Tracks your circadian alignment using NOAA solar algorithms and your chronotype. Tells you when to switch to warm light and when morning brightness helps alertness.</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:22px;">
+        <div style="font-size:12px; font-weight:700; color:var(--mint); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">Vision Acuity Screening</div>
+        <p style="font-size:14px; color:rgba(255,255,255,0.6); line-height:1.6;">Built-in Landolt-C adaptive staircase vision test. Track subtle changes in acuity before they become problems. Not a clinical diagnosis — a validated early-warning tool.</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:22px;">
+        <div style="font-size:12px; font-weight:700; color:var(--mint); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">PDF Health Reports</div>
+        <p style="font-size:14px; color:rgba(255,255,255,0.6); line-height:1.6;">Generate a 7-page doctor-ready report covering all parameters, weekly trends, and personalised recommendations. Share via WhatsApp or email.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="section-inner">
+    <div class="section-tag">Plans</div>
+    <h2 class="section-title">Start free. Upgrade when you're ready.</h2>
+    <p class="section-sub">Every plan includes the core VScore™ and ambient light tracking. Pro unlocks the full measurement suite.</p>
+    <div class="pricing-grid">
+      <div class="plan-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">₹0</div>
+        <div class="plan-period">forever</div>
+        <ul class="plan-features">
+          <li>Ambient light (real-time lux)</li>
+          <li>Air quality (AQI)</li>
+          <li>Outdoor time tracking</li>
+          <li>VScore™ basic</li>
+          <li>1 family member</li>
+        </ul>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Pro Basic</div>
+        <div class="plan-price">₹299<span style="font-size:16px; font-family:'DM Sans',sans-serif; font-weight:400">/mo</span></div>
+        <div class="plan-period">or ₹2,490/year — save 30%</div>
+        <ul class="plan-features">
+          <li>Everything in Free</li>
+          <li>Blue Light Hazard (BLHI)</li>
+          <li>Colour Temperature (CCT)</li>
+          <li>Flicker detection</li>
+          <li>Circadian advisor</li>
+          <li>PDF health reports</li>
+          <li>Full VScore™ history</li>
+        </ul>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Pro Family</div>
+        <div class="plan-price">₹499<span style="font-size:16px; font-weight:400">/mo</span></div>
+        <div class="plan-period">or ₹3,990/year — save 33%</div>
+        <ul class="plan-features">
+          <li>Everything in Pro Basic</li>
+          <li>Up to 5 family members</li>
+          <li>Per-member VScore history</li>
+          <li>Child-specific thresholds</li>
+          <li>Family trend analysis</li>
+          <li>Priority support</li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p><strong>⚕️ Medical disclaimer:</strong> LuxConiq is a research-grade consumer wellness app. It is not a medical device and does not provide clinical diagnoses. Consult a qualified ophthalmologist for clinical assessment of vision health.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="/" class="footer-brand">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="7" fill="#00897B"/><path d="M4,16 Q16,7 28,16 Q16,25 4,16Z" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="2" fill="white"/></svg>
+        <span>LuxConiq</span>
+      </a>
+      <p class="footer-tagline">Eye & Light Health Monitor. Protect your family's vision with science-backed measurement.</p>
+    </div>
+    <div class="footer-links">
+      <h4>App</h4>
+      <a href="https://play.google.com/store/apps/details?id=com.luxconiq.app" target="_blank">Google Play</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/support">Support</a>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <a href="mailto:luxconiq@gmail.com">luxconiq@gmail.com</a>
+      <a>Voraky Retail LLP</a>
+      <a>Brahmapur, Odisha, India</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Voraky Retail LLP · All rights reserved</p>
+    <p>VScore™ algorithm — patent applications pending (P1–P5), Indian Patent Office</p>
+  </div>
+</footer>
+
+</body>
+</html>
